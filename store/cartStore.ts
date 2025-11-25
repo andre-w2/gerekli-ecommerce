@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { CartItem, Product } from "@/types/product";
+import { LOCALSTORAGE_KEY } from "@/lib/const";
 
 interface CartStore {
   items: CartItem[];
@@ -76,7 +77,7 @@ export const useCartStore = create<CartStore>()(
       },
     }),
     {
-      name: "cart-storage",
+      name: LOCALSTORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
     }
   )
