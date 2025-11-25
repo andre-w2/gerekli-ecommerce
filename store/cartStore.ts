@@ -3,8 +3,11 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { CartItem, Product } from "@/types/product";
 import { LOCALSTORAGE_KEY } from "@/lib/const";
 
-interface CartStore {
+interface State {
   items: CartItem[];
+}
+
+interface Actions {
   addItem: (
     product: Product,
     quantity: number,
@@ -18,7 +21,7 @@ interface CartStore {
   getTotalItems: () => number;
 }
 
-export const useCartStore = create<CartStore>()(
+export const useCartStore = create<State & Actions>()(
   persist(
     (set, get) => ({
       items: [],
